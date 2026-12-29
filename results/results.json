@@ -1,0 +1,125 @@
+{
+ "classes": [
+  "bicycle",
+  "camel",
+  "cat",
+  "fish",
+  "flower",
+  "house",
+  "moon",
+  "mushroom",
+  "octopus",
+  "sailboat",
+  "snowflake",
+  "star",
+  "sun",
+  "teapot",
+  "tree",
+  "umbrella"
+ ],
+ "test_drawings": 32000,
+ "processor": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "big": {
+  "accuracy": 0.9548125,
+  "parameters": 157600,
+  "bytes": 630400,
+  "microseconds": 173.53694500002348
+ },
+ "small": {
+  "parameters": 14096,
+  "bytes": 56384,
+  "microseconds": 11.5288100005273,
+  "accuracy_alone": [
+   0.91534375,
+   0.91728125,
+   0.91934375
+  ],
+  "accuracy_taught": [
+   0.91665625,
+   0.91809375,
+   0.9194375
+  ]
+ },
+ "teaching_tried": [
+  {
+   "heat": 4.0,
+   "weight": 0.7,
+   "validation": 0.9070625
+  },
+  {
+   "heat": 4.0,
+   "weight": 0.3,
+   "validation": 0.911125
+  },
+  {
+   "heat": 2.0,
+   "weight": 0.5,
+   "validation": 0.913875
+  },
+  {
+   "heat": 1.0,
+   "weight": 0.5,
+   "validation": 0.915375
+  }
+ ],
+ "page": {
+  "kind": "taught",
+  "accuracy": 0.9191875,
+  "accuracy_before_rounding": 0.9194375,
+  "bytes": 14600
+ },
+ "int8_everywhere": {
+  "accuracy": 0.91934375,
+  "microseconds": 17.518534999680924
+ },
+ "per_class": {
+  "bicycle": 0.965,
+  "camel": 0.94,
+  "cat": 0.861,
+  "fish": 0.919,
+  "flower": 0.9055,
+  "house": 0.9715,
+  "moon": 0.91,
+  "mushroom": 0.883,
+  "octopus": 0.929,
+  "sailboat": 0.9725,
+  "snowflake": 0.88,
+  "star": 0.9125,
+  "sun": 0.936,
+  "teapot": 0.906,
+  "tree": 0.889,
+  "umbrella": 0.927
+ },
+ "mix_ups": [
+  {
+   "drawing": "mushroom",
+   "taken_for": "umbrella",
+   "times": 88
+  },
+  {
+   "drawing": "mushroom",
+   "taken_for": "tree",
+   "times": 69
+  },
+  {
+   "drawing": "tree",
+   "taken_for": "mushroom",
+   "times": 60
+  },
+  {
+   "drawing": "tree",
+   "taken_for": "flower",
+   "times": 58
+  },
+  {
+   "drawing": "snowflake",
+   "taken_for": "star",
+   "times": 55
+  },
+  {
+   "drawing": "cat",
+   "taken_for": "camel",
+   "times": 55
+  }
+ ]
+}
