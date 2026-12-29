@@ -20,7 +20,7 @@ Measured on 32,000 drawings that no network had seen. Rows two and three are ave
 
 ## What I learned
 
-- **The architecture did most of the work.** The small network looks at each channel separately and then mixes them (depthwise separable convolutions). That alone made it 11 times smaller.
+- **The architecture did most of the work.** The small network has three narrow convolution layers instead of five wide ones, and each layer halves the picture, so there is little left to compute. That alone made it 11 times smaller and about 15 times faster.
 - **Storing weights as int8 was nearly free.** Four times smaller, and 0.03 points lost.
 - **Calculating in int8 was slower here.** 18 µs instead of 12. My guess is that with a network this small, converting the numbers costs more than it saves. I have not proved that.
 - **Learning from the large network barely helped.** It added 0.1 points, which is less than the difference between two training runs. Copying the large network more closely made the small one worse.
@@ -51,7 +51,7 @@ To try the page, open `site/index.html`. The trained network is already in `site
 
 | I want to change | Edit |
 |---|---|
-| The things it knows | `CLASSES` in `doodle/data.py`, then delete the `data` folder. If there are no longer 16, change `classes=16` in `doodle/models.py` |
+| The things it knows | `CLASSES` in `doodle/data.py`, then delete the `data` folder and run the training again |
 | The size of the small network | `small()` in `doodle/models.py`. If you add or remove a layer, change `site/model.js` too |
 | How closely it copies the large one | `TEACHING` in `doodle/run.py` |
 | Colours and text | `site/style.css`, `site/index.html`, `site/main.js` |

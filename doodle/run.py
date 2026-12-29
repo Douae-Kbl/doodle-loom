@@ -96,7 +96,7 @@ def main():
     }
     table = mistakes(rounded, test)
     results["per_class"] = {c: table[i, i].item() / table[i].sum().item() for i, c in enumerate(CLASSES)}
-    pairs = sorted(((table[i, j].item(), CLASSES[i], CLASSES[j]) for i in range(16) for j in range(16) if i != j), reverse=True)
+    pairs = sorted(((table[i, j].item(), CLASSES[i], CLASSES[j]) for i in range(len(CLASSES)) for j in range(len(CLASSES)) if i != j), reverse=True)
     results["mix_ups"] = [{"drawing": d, "taken_for": t, "times": n} for n, d, t in pairs[:6]]
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "results.json").write_text(json.dumps(results, indent=1))
