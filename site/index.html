@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Doodle Plate</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Paint on a plate and a small neural network says what it is.">
+<meta name="description" content="Draw in the snow and a small neural network says what it is.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,9 +16,9 @@
 <main>
   <div class="studio">
     <div>
-      <div id="stage"><canvas id="plate" role="img" aria-label="A plate to paint on with a mouse or a finger."></canvas></div>
+      <div id="stage"><canvas id="plate" role="img" aria-label="A round patch of snow to draw on with a mouse or a finger."></canvas></div>
       <div class="buttons">
-        <button id="clear" type="button">Wipe the plate</button>
+        <button id="clear" type="button">Smooth the snow</button>
         <button id="example" type="button" class="plain">Show a drawing</button>
       </div>
     </div>
@@ -32,7 +32,6 @@
 
   <section>
     <h2 id="small-title"></h2>
-    <p>I trained a large network first, then a small one that fits inside this page.</p>
     <div class="compare" id="compare"></div>
     <p id="how" class="after"></p>
     <details><summary>Show every version I tried</summary><div class="scroll" id="sizes"></div></details>
@@ -49,7 +48,7 @@
 <footer><a id="home-end"></a></footer>
 <script src="config.js"></script>
 <script src="data/model.js"></script>
-<script src="porcelain.js"></script>
+<script src="snow.js"></script>
 <script src="model.js"></script>
 <script src="main.js"></script>
 </body>

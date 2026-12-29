@@ -1,8 +1,8 @@
 # Doodle Plate
 
-Paint something on a porcelain plate and a neural network says what it is. It knows 100 things, from people and giraffes to pineapples. The network takes 88 KB and runs inside the page, with no server and no library.
+Draw something in a round patch of snow and a neural network says what it is. It knows 100 things, from people and giraffes to pineapples. The network takes 88 KB and runs inside the page, with no server and no library.
 
-![A person painted on the plate, recognised by the network](images/plate.png)
+![A person drawn in the snow, recognised by the network](images/plate.png)
 
 I trained a large network in PyTorch, then tried to make it small and fast without losing much:
 
@@ -54,7 +54,7 @@ To try the page, open `site/index.html`. The trained network is already in `site
 | The things it knows | `GROUPS` in `doodle/data.py`, then delete the `data` folder and run the training again |
 | The size of the small network | `small()` in `doodle/models.py`. The page only knows layers that halve the picture, so other kinds also need code in `site/model.js` |
 | How closely it copies the large one | `TEACHING` in `doodle/run.py` |
-| Colours of the porcelain | the top of `site/porcelain.js` |
+| Colours of the lines and bars | the top of `site/snow.js` |
 | Text, brush and page style | `site/config.js`, `site/main.js`, `site/index.html`, `site/style.css` |
 
 ## Limits
@@ -67,3 +67,5 @@ To try the page, open `site/index.html`. The trained network is already in `site
 ## Drawings
 
 From the [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset) by Google, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The code downloads them. The MIT licence of this repository covers the code.
+
+The fonts are Gulax and Sporting Grotesque from Velvetyne, under the SIL Open Font License. The licences are in `site/fonts/`.
