@@ -52,7 +52,7 @@ To try the page, open `site/index.html`. The trained network is already in `site
 | I want to change | Edit |
 |---|---|
 | The things it knows | `CLASSES` in `doodle/data.py`, then delete the `data` folder and run the training again |
-| The size of the small network | `small()` in `doodle/models.py`. If you add or remove a layer, change `site/model.js` too |
+| The size of the small network | `small()` in `doodle/models.py`. The page only knows layers that halve the picture, so other kinds also need code in `site/model.js` |
 | How closely it copies the large one | `TEACHING` in `doodle/run.py` |
 | Colours and text | `site/style.css`, `site/index.html`, `site/main.js` |
 
