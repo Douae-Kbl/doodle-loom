@@ -1,8 +1,8 @@
-# Doodle Loom
+# Doodle Plate
 
-Draw something on a woven rug and a neural network says what it is. The network takes 14.6 KB and runs inside the page, with no server and no library.
+Paint something on a porcelain plate and a neural network says what it is. The network takes 14.6 KB and runs inside the page, with no server and no library.
 
-![A bicycle drawn on the rug, recognised with 99% confidence](images/loom.png)
+![A bicycle painted on the plate, recognised by the network](images/plate.png)
 
 I trained a large network in PyTorch, then tried to make it small and fast without losing much:
 
@@ -54,7 +54,8 @@ To try the page, open `site/index.html`. The trained network is already in `site
 | The things it knows | `CLASSES` in `doodle/data.py`, then delete the `data` folder and run the training again |
 | The size of the small network | `small()` in `doodle/models.py`. The page only knows layers that halve the picture, so other kinds also need code in `site/model.js` |
 | How closely it copies the large one | `TEACHING` in `doodle/run.py` |
-| Colours and text | `site/style.css`, `site/index.html`, `site/main.js` |
+| Colours of the porcelain | the top of `site/porcelain.js` |
+| Text, brush and page style | `site/config.js`, `site/main.js`, `site/index.html`, `site/style.css` |
 
 ## Limits
 

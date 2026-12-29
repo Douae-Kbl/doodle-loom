@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Doodle Loom</title>
+<title>Doodle Plate</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Draw on a rug and a small neural network says what it is.">
+<meta name="description" content="Paint on a plate and a small neural network says what it is.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,45 +16,39 @@
 <main>
   <div class="studio">
     <div>
-      <div id="stage"><canvas id="rug" role="img" aria-label="A rug to draw on with a mouse or a finger."></canvas></div>
+      <div id="stage"><canvas id="plate" role="img" aria-label="A plate to paint on with a mouse or a finger."></canvas></div>
       <div class="buttons">
-        <button id="clear" type="button">Start over</button>
+        <button id="clear" type="button">Wipe the plate</button>
         <button id="example" type="button" class="plain">Show a drawing</button>
       </div>
     </div>
     <div>
       <h2 id="answer" role="status"></h2>
-      <ul id="guesses"></ul>
-      <div class="sees">
-        <canvas id="sees" role="img" aria-label="The drawing at 28 by 28 knots, as the network receives it."></canvas>
-        <p class="small">This is all the network receives: 28 by 28 knots. <span id="took"></span></p>
-      </div>
+      <ul id="guesses" class="bars"></ul>
       <p class="small" id="known"></p>
     </div>
   </div>
 
-  <section class="row">
-    <h2>Making it small</h2>
-    <div>
-      <p id="story"></p>
-      <div class="scroll after" id="sizes"></div>
-      <p id="how" class="after"></p>
-      <p class="small" id="measured"></p>
-    </div>
+  <section>
+    <h2 id="small-title"></h2>
+    <p>I trained a large network first, then a small one that fits inside this page.</p>
+    <div class="compare" id="compare"></div>
+    <p id="how" class="after"></p>
+    <details><summary>Show every version I tried</summary><div class="scroll" id="sizes"></div></details>
+    <p class="small" id="measured"></p>
   </section>
 
-  <section class="row">
-    <h2>What it mixes up</h2>
-    <div>
-      <div class="scroll" id="mixups"></div>
-      <p class="small">Drawings: the Quick, Draw! dataset by Google, licensed CC BY 4.0.</p>
-    </div>
+  <section>
+    <h2 id="mix-title"></h2>
+    <p id="mix-text"></p>
+    <ul class="bars wide" id="mixups"></ul>
+    <p class="small">Drawings: the Quick, Draw! dataset by Google, licensed CC BY 4.0.</p>
   </section>
 </main>
 <footer><a id="home-end"></a></footer>
 <script src="config.js"></script>
 <script src="data/model.js"></script>
-<script src="wool.js"></script>
+<script src="porcelain.js"></script>
 <script src="model.js"></script>
 <script src="main.js"></script>
 </body>
