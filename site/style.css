@@ -81,3 +81,6 @@ footer :focus-visible { outline-color: #fff; }
 .compare .bars { margin-top: 8px; }
 .after { margin-top: 34px; }
 @media (max-width: 860px) { .studio, .compare { grid-template-columns: minmax(0, 1fr); } }
+#all { font-size: 16px; }
+#all b { font-weight: 600; }
+#guesses + .small + details { margin-top: 4px; }

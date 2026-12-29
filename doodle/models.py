@@ -10,17 +10,17 @@ def block(inputs, outputs, stride=1):
 
 def big(classes=len(CLASSES)):
     return nn.Sequential(
-        *block(1, 24), nn.MaxPool2d(2),
-        *block(24, 48), *block(48, 48), nn.MaxPool2d(2),
-        *block(48, 96), *block(96, 96),
-        nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(96, classes))
+        *block(1, 32), nn.MaxPool2d(2),
+        *block(32, 64), *block(64, 64), nn.MaxPool2d(2),
+        *block(64, 128), *block(128, 128),
+        nn.AdaptiveAvgPool2d(1), nn.Flatten(), nn.Linear(128, classes))
 
 
 def small(classes=len(CLASSES)):
     """Each layer halves the picture, so there is little left to compute."""
     return nn.Sequential(
-        *block(1, 8, 2), *block(8, 16, 2), *block(16, 32, 2),   # 28 -> 14 -> 7 -> 4
-        nn.Flatten(), nn.Linear(32 * 4 * 4, classes))
+        *block(1, 16, 2), *block(16, 32, 2), *block(32, 64, 2), *block(64, 64, 2),   # 28 -> 14 -> 7 -> 4 -> 2
+        nn.Flatten(), nn.Linear(64 * 2 * 2, classes))
 
 
 def parameters(model):

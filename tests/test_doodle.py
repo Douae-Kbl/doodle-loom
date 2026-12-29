@@ -3,16 +3,17 @@ import base64
 import numpy as np
 import torch
 
+from doodle.data import CLASSES
 from doodle.models import big, parameters, small
 from doodle.shrink import int8_weights, merge_batchnorm, pack, to_int8
-from doodle.train import accuracy, train
+from doodle.train import accuracy, ask, train
 
 X = torch.rand(4, 1, 28, 28)
 
 
 def test_both_models_give_one_score_per_class():
-    assert big()(X).shape == small()(X).shape == (4, 16)
-    assert parameters(small()) * 9 < parameters(big())
+    assert big()(X).shape == small()(X).shape == (4, len(CLASSES))
+    assert parameters(small()) * 3 < parameters(big())
 
 
 def test_merging_batchnorm_changes_nothing():
@@ -47,4 +48,4 @@ def test_training_learns_an_easy_task_with_and_without_a_teacher():
     teacher = train(small(2), (x, y), epochs=5, batch=64)
     assert accuracy(teacher, (x, y)) > 0.95
     torch.manual_seed(1)
-    assert accuracy(train(small(2), (x, y), epochs=5, teacher=teacher, batch=64), (x, y)) > 0.95
+    assert accuracy(train(small(2), (x, y), epochs=5, hints=ask(teacher, x), batch=64), (x, y)) > 0.95

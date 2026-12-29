@@ -1,36 +1,36 @@
 # Doodle Plate
 
-Paint something on a porcelain plate and a neural network says what it is. The network takes 14.6 KB and runs inside the page, with no server and no library.
+Paint something on a porcelain plate and a neural network says what it is. It knows 100 things, from people and giraffes to pineapples. The network takes 88 KB and runs inside the page, with no server and no library.
 
-![A bicycle painted on the plate, recognised by the network](images/plate.png)
+![A person painted on the plate, recognised by the network](images/plate.png)
 
 I trained a large network in PyTorch, then tried to make it small and fast without losing much:
 
 | Network | Correct | Size of the weights | Time per drawing |
 |---|---|---|---|
-| Large | 95.5% | 630 KB | 174 µs |
-| Small, learning alone | 91.7% | 56.4 KB | 12 µs |
-| Small, taught by the large one | 91.8% | 56.4 KB | 12 µs |
-| **Taught, stored as int8 (on the page)** | **91.9%** | **14.6 KB** | **12 µs** |
-| Taught, calculated in int8 | 91.9% | 14.6 KB | 18 µs |
+| Large | 83.5% | 1,160 KB | 351 µs |
+| Small, learning alone | 78.6% | 344 KB | 26 µs |
+| Small, taught by the large one | 79.1% | 344 KB | 26 µs |
+| **Taught, stored as int8 (on the page)** | **79.2%** | **88 KB** | **26 µs** |
+| Taught, calculated in int8 | 79.1% | 88 KB | 33 µs |
 
-The network on the page is 43 times smaller and about 15 times faster than the large one, for 3.6 points of accuracy.
+The network on the page is 13 times smaller and about 14 times faster than the large one, for 4.3 points of accuracy. The right answer is among its first three guesses 90.3% of the time.
 
-Measured on 32,000 drawings that no network had seen. Rows two and three are averages of 3 training runs, and the int8 rows use one of those runs. Times are for ONNX Runtime on one core of an Intel Xeon at 2.30 GHz.
+Measured on 100,000 drawings that no network had seen, 1,000 of each thing. Rows two and three are averages of 3 training runs, and the int8 rows use one of those runs. Times are for ONNX Runtime on one core of an Intel Xeon at 2.30 GHz.
 
 ## What I learned
 
-- **The architecture did most of the work.** The small network has three narrow convolution layers instead of five wide ones, and each layer halves the picture, so there is little left to compute. That alone made it 11 times smaller and about 15 times faster.
-- **Storing weights as int8 was nearly free.** Four times smaller, and 0.03 points lost.
-- **Calculating in int8 was slower here.** 18 µs instead of 12. My guess is that with a network this small, converting the numbers costs more than it saves. I have not proved that.
-- **Learning from the large network barely helped.** It added 0.1 points, which is less than the difference between two training runs. Copying the large network more closely made the small one worse.
-- **It mixes up what people would.** Mushrooms become umbrellas 88 times out of 2,000. Cats are the hardest, at 86.1%.
+- **The architecture did most of the work on speed.** In the small network every layer halves the picture, so there is little left to compute.
+- **Storing weights as int8 was free.** Four times smaller, with the same accuracy.
+- **Calculating in int8 was slower here.** 33 µs instead of 26. My guess is that with a network this small, converting the numbers costs more than it saves. I have not proved that.
+- **Learning from the large network helped a little.** It added 0.5 points, and it was better in all three runs. Following the large network's doubts more closely (more heat) helped less.
+- **More things to know means more to confuse.** An earlier version knew 16 things and was right 91.9% of the time. With 100, there are birds that look like ducks (117 of 1,000) and hot air balloons that look like light bulbs (124 of 1,000). Dragons are the hardest, at 37%.
 
 ## Run it
 
 ```bash
 pip install -r requirements.txt
-python -m doodle.run               # download, train, shrink, measure. Slow on a laptop without a GPU
+python -m doodle.run               # download, train, shrink, measure. About an hour on 4 processor cores
 python -m pytest
 node --test tests/model.test.js    # the page gives the same answers as PyTorch
 ```
@@ -51,7 +51,7 @@ To try the page, open `site/index.html`. The trained network is already in `site
 
 | I want to change | Edit |
 |---|---|
-| The things it knows | `CLASSES` in `doodle/data.py`, then delete the `data` folder and run the training again |
+| The things it knows | `GROUPS` in `doodle/data.py`, then delete the `data` folder and run the training again |
 | The size of the small network | `small()` in `doodle/models.py`. The page only knows layers that halve the picture, so other kinds also need code in `site/model.js` |
 | How closely it copies the large one | `TEACHING` in `doodle/run.py` |
 | Colours of the porcelain | the top of `site/porcelain.js` |
@@ -59,7 +59,8 @@ To try the page, open `site/index.html`. The trained network is already in `site
 
 ## Limits
 
-- It always picks one of its 16 things, even if you draw a chair.
+- It always picks one of its 100 things, even if you draw a violin.
+- The dataset has no "person". What I call a person comes from its drawings of yoga, so unusual people may be missed: it gets 52% of the yoga test drawings right.
 - The times come from one processor. A phone will give others.
 - The drawings were made in a 20-second game, so careful drawings may confuse it.
 

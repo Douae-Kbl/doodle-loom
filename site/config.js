@@ -5,5 +5,6 @@ window.DOODLE_CONFIG = {
   home: "../index.html",    // the link back to the main website
   homeText: "Douae Kabelma",
   brush: 0.022,             // thickness of your line, as a share of the plate
+  ideas: ["person", "giraffe", "pineapple"],   // suggestions under the plate
   guesses: 4,               // how many guesses to show
 };

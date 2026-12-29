@@ -4,7 +4,8 @@
   const $ = (id) => document.getElementById(id);
   const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text ?? "" });
   const net = window.Model.unpack(D.layers);
-  const a = (word) => (/^[aeiou]/.test(word) ? "an " : "a ") + word;
+  // "a cat", "an apple", but "scissors" and "lightning" need nothing in front
+  const a = (word) => (/^(eyeglasses|scissors|grapes|lightning|ice cream|pizza)$/.test(word) ? "" : /^[aeiou]/.test(word) ? "an " : "a ") + word;
   let lines = [], shown = null, next = 0, ctx, side;
 
   $("title").textContent = cfg.title;
@@ -106,7 +107,7 @@
     }
     const chances = window.Model.chances(window.Model.run(net, picture));
     const best = D.classes.map((name, i) => [chances[i], name]).sort((p, q) => q[0] - p[0]).slice(0, cfg.guesses);
-    $("answer").textContent = best[0][0] > 0.6 ? `That is ${a(best[0][1])}.` : `Maybe ${a(best[0][1])}?`;
+    $("answer").textContent = best[0][0] > 0.6 ? `${/^(eyeglasses|scissors|grapes)$/.test(best[0][1]) ? "Those are" : "That is"} ${a(best[0][1])}.` : `Maybe ${a(best[0][1])}?`;
     bars($("guesses"), best.map(([c, name], i) => [name, Math.round(c * 100) + "%", c, i ? "light" : "cobalt"]));
   }
 
@@ -134,9 +135,14 @@
   // ---- the numbers
   const mean = (v) => v.reduce((p, q) => p + q, 0) / v.length;
   const pct = (v) => (v * 100).toFixed(1) + "%";
-  const kb = (v) => (v < 1e5 ? (v / 1000).toFixed(1) : Math.round(v / 1000)) + " KB";
+  const kb = (v) => (v < 1e5 ? (v / 1000).toFixed(1) : Math.round(v / 1000).toLocaleString("en")) + " KB";
   const us = (v) => Math.round(v) + " \u00b5s";
-  $("known").textContent = `It knows ${D.classes.length} things: ${D.classes.slice(0, -1).join(", ")} and ${D.classes.at(-1)}.`;
+  $("known").textContent = `It knows ${D.classes.length} things. Try ${cfg.ideas.map(a).join(", ").replace(/, ([^,]*)$/, " or $1")}.`;
+  $("all").replaceChildren(...Object.entries(D.groups).map(([group, names]) => {
+    const p = make("p");
+    p.append(make("b", group[0].toUpperCase() + group.slice(1)), ": " + names.join(", "));
+    return p;
+  }));
   $("small-title").textContent = `${Math.round(R.big.bytes / R.page.bytes)} times smaller, ${Math.round(R.big.microseconds / R.small.microseconds)} times faster, and right ${pct(R.page.accuracy)} of the time instead of ${pct(R.big.accuracy)}`;
   for (const [title, large, small, show] of [["Size", R.big.bytes, R.page.bytes, kb], ["Time per drawing", R.big.microseconds, R.small.microseconds, us],
     ["Correct answers", R.big.accuracy, R.page.accuracy, pct]]) {
@@ -163,9 +169,11 @@
     ]) row(r, "td", body);
     $("sizes").append(t);
   })();
-  const plural = { mushroom: "mushrooms", tree: "trees", snowflake: "snowflakes", cat: "cats" }, worst = R.mix_ups[0];
-  $("mix-title").textContent = `It takes ${worst.times} of 2,000 ${plural[worst.drawing] ?? worst.drawing + "s"} for ${a(worst.taken_for)}`;
-  $("mix-text").textContent = "These are the mistakes it makes most often, out of 2,000 drawings of each thing.";
+  const hardest = Object.entries(R.per_class).reduce((p, q) => (q[1] < p[1] ? q : p));
+  const worst = R.mix_ups[0], each = R.test_drawings_each.toLocaleString("en");
+  $("mix-title").textContent = `Its most common mistake is taking ${a(worst.drawing)} for ${a(worst.taken_for)}`;
+  $("mix-text").textContent = `The six mistakes it makes most often, out of ${each} drawings of each thing. ${hardest[0][0].toUpperCase() + hardest[0].slice(1)}s are the hardest: it gets only ${Math.round(hardest[1] * 100)}% of them right. ` +
+    `The right answer is among its first three guesses ${pct(R.page.accuracy_top3)} of the time.`;
   bars($("mixups"), R.mix_ups.map((m, i) => [`${m.drawing}, taken for ${a(m.taken_for)}`, String(m.times), m.times / worst.times, i ? "light" : "cobalt"]));
 
   // ---- start
@@ -174,7 +182,7 @@
     ctx = Porcelain.fit($("plate"), side, side);
     draw();
   }
-  shown = D.examples[2].picture; next = 3;
+  shown = D.examples[13].picture; next = 14;   // the page opens with a giraffe
   resize();
   let width = innerWidth;
   addEventListener("resize", () => { if (innerWidth !== width) { width = innerWidth; resize(); } });
