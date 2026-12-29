@@ -48,7 +48,7 @@
   function drawPlate() {
     const m = side / 2, r = side * .46, w = side * .03;
     ctx.clearRect(0, 0, side, side);
-    Snow.circle(ctx, m, m, r, "#e8cae5");
+    Snow.circle(ctx, m, m, r, "#f5edf8");
     Snow.press((dx, dy, less, colour) => {
       ctx.strokeStyle = colour; ctx.lineWidth = w - less; ctx.beginPath(); ctx.arc(m + dx, m + dy, r, 0, 7); ctx.stroke();
     }, w * .24);
