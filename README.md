@@ -1,5 +1,7 @@
 # Doodle Plate
 
+**[Try it in your browser](https://portfolio.kabelmadouae.com/doodle-plate/)**
+
 Draw something in a round patch of snow and a neural network says what it is. It knows 100 things, from people and giraffes to pineapples. The network takes 88 KB and runs inside the page, with no server and no library.
 
 ![A person drawn in the snow, recognised by the network](images/plate.png)
@@ -17,6 +19,8 @@ I trained a large network in PyTorch, then tried to make it small and fast witho
 The network on the page is 13 times smaller and about 14 times faster than the large one, for 4.3 points of accuracy. The right answer is among its first three guesses 90.3% of the time.
 
 Measured on 100,000 drawings that no network had seen, 1,000 of each thing. Rows two and three are averages of 3 training runs, and the int8 rows use one of those runs. Times are for ONNX Runtime on one core of an Intel Xeon at 2.30 GHz.
+
+Built with Python, PyTorch, ONNX Runtime and plain JavaScript.
 
 ## What I learned
 
