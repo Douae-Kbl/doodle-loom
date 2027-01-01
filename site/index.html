@@ -4,21 +4,27 @@
 <meta charset="utf-8">
 <title>Doodle Plate</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Draw in the snow and a small neural network says what it is.">
+<meta name="description" content="Draw on the plate and a small neural network says what it is.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <a class="home" id="home"></a>
-  <h1 id="title"></h1>
-  <p class="lead" id="intro"></p>
+  <div class="top">
+    <span class="logo"><img src="favicon.svg" alt="" width="32" height="32">Doodle Plate</span>
+    <a class="home" id="home"></a>
+  </div>
+  <div class="intro">
+    <h1 id="title"></h1>
+    <p class="lead" id="intro"></p>
+  </div>
 </header>
 <main>
   <div class="studio">
     <div>
-      <div id="stage"><canvas id="plate" role="img" aria-label="A round patch of snow to draw on with a mouse or a finger."></canvas></div>
+      <div id="stage"><canvas id="plate" role="img" aria-label="A plate to draw on with a mouse or a finger."></canvas></div>
       <div class="buttons">
-        <button id="clear" type="button">Smooth the snow</button>
+        <button id="clear" type="button">Clean the plate</button>
         <button id="example" type="button" class="plain">Show a drawing</button>
       </div>
     </div>
@@ -45,10 +51,10 @@
     <p class="small">Drawings: the Quick, Draw! dataset by Google, licensed CC BY 4.0. It has no drawings called "person", so what this page calls a person comes from its drawings of yoga.</p>
   </section>
 </main>
-<footer><a id="home-end"></a></footer>
+<footer><a id="home-end"></a><a href="https://github.com/Douae-Kbl/doodle-loom">Code on GitHub</a></footer>
 <script src="config.js"></script>
 <script src="data/model.js"></script>
-<script src="snow.js"></script>
+<script src="draw.js"></script>
 <script src="model.js"></script>
 <script src="main.js"></script>
 </body>

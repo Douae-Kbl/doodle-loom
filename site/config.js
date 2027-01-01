@@ -2,7 +2,7 @@
 window.DOODLE_CONFIG = {
   title: "Doodle Plate",
   intro:
-    "Draw something in the snow and a small neural network says what it is. Your drawing stays on this page.",
+    "Draw something on the plate and a small neural network says what it is. Your drawing stays on this page.",
   home: "https://portfolio.kabelmadouae.com/", // the link back to the main website
   homeText: "Douae Kabelma",
   brush: 0.026, // thickness of your line, as a share of the plate

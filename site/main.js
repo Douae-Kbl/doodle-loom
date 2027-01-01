@@ -66,24 +66,18 @@
     ]);
   }
 
-  // the plate: a round dent in the snow, and a drawing pressed into it
-  const DRAWN = ["#a583c8", "#6f4b9c"]; // the floor and the shaded edge of your line
+  // the plate: white, with a blue rim
+  const PEN = Draw.PAINT.brand;
   function drawPlate() {
-    const m = side / 2,
-      r = side * 0.46,
-      w = side * 0.03;
+    const m = side / 2;
     ctx.clearRect(0, 0, side, side);
-    Snow.circle(ctx, m, m, r, "#f5edf8");
-    Snow.press((dx, dy, less, colour) => {
-      ctx.strokeStyle = colour;
-      ctx.lineWidth = w - less;
-      ctx.beginPath();
-      ctx.arc(m + dx, m + dy, r, 0, 7);
-      ctx.stroke();
-    }, w * 0.24);
+    Draw.circle(ctx, m, m, side * 0.49, PEN);
+    Draw.circle(ctx, m, m, side * 0.48, "#f4f7fd");
+    Draw.circle(ctx, m, m, side * 0.4, "#dbe4f8");
+    Draw.circle(ctx, m, m, side * 0.397, "#ffffff");
   }
   // An example is only 28 pixels wide. Enlarged softly and then sharpened, it looks drawn by hand.
-  function pressExample() {
+  function drawExample() {
     const small = make("canvas"),
       large = make("canvas"),
       n = 616;
@@ -101,34 +95,21 @@
     l.drawImage(small, 0, 0, n, n);
     const soft = l.getImageData(0, 0, n, n).data,
       sharp = l.createImageData(n, n);
-    Snow.press(
-      (dx, dy, less, colour) => {
-        const rgb = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16)),
-          limit = less ? 178 : 146;
-        for (let i = 0; i < soft.length; i += 4)
-          sharp.data.set([...rgb, Math.max(0, Math.min(255, (soft[i + 3] - limit) * 7))], i);
-        l.putImageData(sharp, 0, 0);
-        ctx.drawImage(large, side * 0.22 + dx, side * 0.22 + dy, side * 0.56, side * 0.56);
-      },
-      side * 0.006,
-      DRAWN,
-    );
+    const rgb = [1, 3, 5].map((i) => parseInt(PEN.slice(i, i + 2), 16));
+    for (let i = 0; i < soft.length; i += 4)
+      sharp.data.set([...rgb, Math.max(0, Math.min(255, (soft[i + 3] - 146) * 7))], i);
+    l.putImageData(sharp, 0, 0);
+    ctx.drawImage(large, side * 0.22, side * 0.22, side * 0.56, side * 0.56);
   }
 
   function draw() {
     drawPlate();
     ctx.save();
     ctx.beginPath();
-    ctx.arc(side / 2, side / 2, side * 0.443, 0, 7);
+    ctx.arc(side / 2, side / 2, side * 0.48, 0, 7);
     ctx.clip();
-    if (shown) pressExample();
-    else
-      Snow.press(
-        (dx, dy, less, colour) =>
-          strokes(ctx, colour, cfg.brush * side - less, ([x, y]) => [x * side + dx, y * side + dy]),
-        cfg.brush * side * 0.24,
-        DRAWN,
-      );
+    if (shown) drawExample();
+    else strokes(ctx, PEN, cfg.brush * side, ([x, y]) => [x * side, y * side]);
     ctx.restore();
     guess(shown ?? (lines.length ? forNetwork() : null));
   }
@@ -140,7 +121,7 @@
         const li = make("li"),
           row = make("div");
         row.append(make("span", name), make("b", value));
-        li.append(row, Snow.bar(share, paint));
+        li.append(row, Draw.bar(share, paint));
         return li;
       }),
     );
@@ -163,7 +144,7 @@
         : `Maybe ${a(best[0][1])}?`;
     bars(
       $("guesses"),
-      best.map(([c, name], i) => [name, Math.round(c * 100) + "%", c, i ? "plum" : "red"]),
+      best.map(([c, name], i) => [name, Math.round(c * 100) + "%", c, i ? "quiet" : "brand"]),
     );
   }
 
@@ -233,8 +214,8 @@
     box.append(
       make("h3", title),
       bars(list, [
-        ["Large", show(large), large / full, "plum"],
-        ["On this page", show(small), small / full, "red"],
+        ["Large", show(large), large / full, "quiet"],
+        ["On this page", show(small), small / full, "brand"],
       ]),
     );
     $("compare").append(box);
@@ -299,13 +280,13 @@
       `${m.drawing}, taken for ${a(m.taken_for)}`,
       String(m.times),
       m.times / worst.times,
-      i ? "plum" : "red",
+      i ? "quiet" : "pencil",
     ]),
   );
 
   function resize() {
     side = Math.min($("stage").clientWidth, innerHeight * 0.8);
-    ctx = Snow.fit($("plate"), side, side);
+    ctx = Draw.fit($("plate"), side, side);
     draw();
   }
   shown = D.examples[13].picture;
